@@ -358,6 +358,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+// Loopback only: the app is reached through the reverse proxy.
+server.listen(PORT, '127.0.0.1', () => {
   console.log(`gimd listening on http://localhost:${PORT} (${NODE_ENV})`);
 });
