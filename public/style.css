@@ -86,6 +86,23 @@ button { font-family: inherit; }
   color: #fff; font-weight: 700; font-size: 38px;
 }
 
+/* iOS 26+ blurs the top of a Home Screen app unless a fixed box over 10px tall with a background color touches
+   the top edge; it then paints that color behind the status bar. WebKit reads the computed color, so this empty
+   strip clips its background to its absent text. It matches the pane under the status bar. */
+.status-strip { display: none; }
+@media (display-mode: standalone) {
+  .status-strip {
+    display: block;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+    height: 11px;
+    pointer-events: none;
+    background-color: var(--panel-2);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  body.view-editor .status-strip { background-color: var(--panel); }
+}
+
 /* --- app shell --- */
 .app { height: 100%; display: flex; flex-direction: column; }
 
